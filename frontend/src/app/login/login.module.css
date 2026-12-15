@@ -1,0 +1,168 @@
+/* Mise en page : panneau à gauche, image à droite */
+.page {
+  display: grid;
+  grid-template-columns: minmax(20rem, 39%) 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  color: #000000;
+  background-color: #f9fafb;
+ }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 4.25rem 1rem 4rem;
+  overflow-y: auto;
+  scrollbar-width: none; /* masque la barre et ses flèches */
+}
+
+.visual {
+  background-image: url("/images/tools-desk-login.jpg");
+  background-size: cover;
+  background-position: 100% 50%; /* horizontal, vertical */
+}
+
+/* Image propre à la page d'inscription */
+.visualRegister {
+  background-image: url("/images/tools-desk-register.jpg");
+  background-position: 100% 50%;
+}
+
+/* Logo et titre */
+.logo {
+  margin: 0;
+  font-family: var(--font-title), sans-serif;
+  font-size: 2.125rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #d3590b;
+  width: 9em;
+  height: auto;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 13.25rem;
+}
+
+.title {
+  margin: 0 0 1.75rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #d3590b;
+}
+
+/* Formulaire */
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.375rem;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  font-size: 0.75rem;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: #b91c1c;
+}
+
+.button {
+  width: 11.75rem;
+  min-height: 2.375rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #ffffff;
+  background-color: #1f1f1f;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #383838;
+}
+
+.button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.link {
+  font-size: 0.75rem;
+  color: #c04f08; /*Code couleur Figma modifié pour respecter un constrate suffisant pour l'accessibilité*/
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 400;
+}
+
+.content > .link {
+  margin-top: 1rem;
+}
+
+.signup {
+  margin: 0;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.signup .link {
+  margin-left: 0.25rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: #4b5563;
+}
+
+/* Focus visible pour la navigation au clavier */
+.input:focus-visible,
+.button:focus-visible,
+.link:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* Petits écrans : le formulaire seul */
+@media (max-width: 48rem) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    display: none;
+  }
+}
