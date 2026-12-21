@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 
-/*[...path] : relais vers le backend (toutes les adresses sous /api/), avec gestion du token dans un cookie HttpOnly */
+/*[...path] : relai vers le backend (toutes les adresses sous /api/), avec gestion du token dans un cookie HttpOnly */
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 
-/* Relaie les requêtes vers l'API et remplace le token dans un cookie HttpOnly */
+/* Relaie les requêtes vers l'API et remplace le token par un cookie HttpOnly */
 async function handler(request) {
   const path = request.nextUrl.pathname.replace(/^\/api/, "");
   const token = request.cookies.get("token")?.value;
@@ -42,7 +42,7 @@ async function handler(request) {
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60 * 24 * 7, // à aligner sur la durée de vie du JWT
+      maxAge: 60 * 60 * 24 * 7, /* Durée de vie du cookie en secondes : 7 jours, à ajuster*/
     });
   }
 

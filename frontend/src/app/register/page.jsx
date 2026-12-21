@@ -12,7 +12,6 @@ export default function RegisterPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [showHint, setShowHint] = useState(false); /* Pour afficher ou masquer les consignes pour le format du mot de passe */
 
-  /* Crée le compte via l'API, enregistre le token reçu puis redirige */
   async function handleSubmit(event) {
     event.preventDefault();
     if (isLoading) return; /* Évite un double envoi */
@@ -29,7 +28,7 @@ export default function RegisterPage() {
             body: JSON.stringify(Object.fromEntries(formData)),
         });
   /* Le cookie est posé par le serveur Next.js */
-    router.push("/dashboard-tasks-list");
+    router.push("/dashboard/list");
     }
      catch (err) {
       setError(
@@ -48,7 +47,7 @@ export default function RegisterPage() {
   return (
     <main className={styles.page}>
       <div className={styles.panel}>
-        <img className={styles.logo} src="/images/logo-abricot.svg" alt="Abricot" />
+        <img className={styles.logo} src="/images/logo-abricot-orange.svg" alt="Abricot" />
 
         <div className={styles.content}>
           <h1 className={styles.title}>Inscription</h1>

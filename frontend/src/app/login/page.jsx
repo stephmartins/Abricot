@@ -11,7 +11,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  /* Envoie les identifiants à l'API, enregistre le token reçu puis redirige */
+  /* Envoie les identifiants à l'API, puis redirige après leur validation*/
   async function handleSubmit(event) {
     event.preventDefault();
     if (isLoading) return; /* Évite un double envoi */
@@ -22,13 +22,14 @@ export default function LoginPage() {
     /* Transforme les données du formulaire (email et mot de passe) en objet JS */
     const formData = new FormData(event.currentTarget);
 
+    /*Gestion des erreurs*/
     try {
       await apiFetch("/auth/login", {
         method: "POST",
         body: JSON.stringify(Object.fromEntries(formData)),
       });
   /* Le cookie est posé par le serveur Next.js */
-  router.push("/dashboard-tasks-list");
+  router.push("/dashboard/list"); /*Redirection vers le dashbord de l'utilisateur*/
   }
      catch (err) {
       setError(err.message);
@@ -41,7 +42,7 @@ export default function LoginPage() {
   return (
     <main className={styles.page}>
       <div className={styles.panel}>
-        <img className={styles.logo} src="/images/logo-abricot.svg" alt="Abricot"/>
+        <img className={styles.logo} src="/images/logo-abricot-orange.svg" alt="Abricot"/>
 
         <div className={styles.content}>
           <h1 className={styles.title}>Connexion</h1>
