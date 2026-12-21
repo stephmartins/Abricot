@@ -42,7 +42,7 @@ async function handler(request) {
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60 * 24 * 7, /* Durée de vie du cookie en secondes : 7 jours, à ajuster*/
+      maxAge: 60 * 60 * 24 * 7, /* Durée de vie du cookie en secondes : 7 jours (conforme à backend/src/utils/jwt.js) */
     });
   }
 

@@ -1,0 +1,175 @@
+.page { background: #f9fafb; padding: 4.5rem 1rem 2.25rem; }
+.container { max-width: 76rem; margin: 0 auto; }
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.title { font-family: "Manrope", sans-serif; color: #1f1f1f; font-size: 1.5rem; margin: 0 0 0.5rem; font-weight: 600;}
+
+.intro {
+ font-size: 1.125rem;   
+}
+.button {
+  display: inline-block;
+  background: #1f1f1f;
+  color: #fff;
+  border-radius: 0.625rem;
+  padding: 0.75rem 1.25rem;
+  text-decoration: none;
+  font-size: 1rem;
+  text-align: center;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.views { display: flex; gap: 0.5rem; margin: 2.5rem 0 1.5rem; }
+.view {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  background: #fff;
+  color: #c04f08;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+.view[aria-current="page"] { background: #ffe8d9; }
+
+.panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.6rem;
+  padding: 2rem 2.75rem;
+}
+
+.panelTitle {
+  font-family: "Manrope",
+  sans-serif; font-size: 1.125rem;
+  margin: 0;
+  color: #1f1f1f;
+  font-weight: 600;
+}
+
+.panelSubtitle { color: #6b7280; margin: 0.35rem 0; }
+
+.search {
+  width: 16.75rem;
+  max-width: 100%;
+  padding: 0.9rem 1.5rem;
+  padding-right: 3rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  color: #000000;
+  font-size: 0.875rem;
+}
+
+.search::placeholder {
+  color: #6b7280;        /* texte « Rechercher une tâche » */
+}
+
+.list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.85rem; }
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.6rem;
+  padding: 1.25rem 1.85rem;
+}
+.taskTitle {
+    font-family: "Manrope",
+    sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.taskDescription {
+color: #6b7280;
+margin: 0.35rem 0;
+font-size: 0.875rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;             /* masque le séparateur en début de ligne */
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 -0.7rem;     /* compense le padding des éléments */
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  padding: 0 0.7rem;
+  margin-left: -1px;            /* le séparateur du premier élément de chaque ligne sort du cadre */
+  border-left: 1px solid #d1d5db;
+}
+.meta li:last-child { padding-right: 0; }
+
+.taskSearch {
+  position: relative;
+}
+
+.loupe {
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;  /* un clic sur la loupe atteint le champ */
+}
+
+.cardSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.viewButton {
+  min-width: 5.7rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 48rem) {
+  .taskSearch {
+    position: relative;      /* garde la loupe positionnée dans le champ */
+    width: 100%;             /* même largeur que les cartes */
+    margin-bottom: 0.5rem;     /* espace avant la première carte */
+  }
+
+  .search {
+    width: 100%;
+    box-sizing: border-box;  /* le padding ne dépasse pas des 100 % */
+  }
+
+    .cardSide {
+    width: 100%;              /* prend toute la largeur de la carte */
+    align-items: flex-start;  /* le badge reste à gauche */
+  }
+
+  .viewButton {
+    align-self: center;       /* « Voir » centré */
+  }
+}

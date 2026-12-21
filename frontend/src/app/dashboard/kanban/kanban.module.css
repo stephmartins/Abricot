@@ -1,0 +1,57 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(19rem, 1fr));
+  align-items: start;
+  gap: 1rem;
+  max-width: 81rem;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.column {
+  background: #fff;
+  border: 1px solid #ffe0e0;
+  border-radius: 0.6rem;
+  padding: 1.75rem 1.05rem;
+}
+
+.columnHeader { display: flex; align-items: center; gap: 0.5rem; }
+.columnTitle {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+}
+.count {
+  background: #e5e7eb;
+  color: #4b5563;
+  border-radius: 50px;
+  padding: 0.1rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.cards { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.75rem; }
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.625rem;
+  padding: 1.1rem 1.25rem;
+}
+.cardHeader {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.cardHeader > :last-child {      /* le badge ne se comprime pas */
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.meta { row-gap: 0.5rem; margin-bottom: 1.75rem; }
+
+/* Écrans étroits : les colonnes s'empilent */
+@media (max-width: 52rem) {
+  .board { grid-template-columns: 1fr; }
+}

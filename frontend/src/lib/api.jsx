@@ -21,6 +21,16 @@ export async function apiFetch(path, options = {}) {
   const data = await res.json().catch(() => null);
 
   if (!res.ok) {
+    /* Session expirée ou absente : retour à la page de connexion.
+    Le cookie a déjà été supprimé par le relais (api/[...path]/route.js). */
+   if (
+      res.status === 401 &&
+      typeof window !== "undefined" &&
+      !PUBLIC_PATHS.includes(window.location.pathname)
+    ) {
+      window.location.assign("/login");
+    }
+
     /* Ajoute le détail des erreurs de validation, s'il y en a */
     const errors = data?.data?.errors;
     const details = Array.isArray(errors)

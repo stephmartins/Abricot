@@ -49,7 +49,7 @@ export default function AccountPage() {
 
   function handleChange(event) {
     const { name, value } = event.target;
-    setForm((previous) => ({ ...previous, [name]: value }));
+    setForm((previous) => ({ ...previous, [name]: value })); /*previous : récupère les propriétés non modifiées de l'ancien formulaire*/
   }
 
   async function handleSubmit(event) {
@@ -57,7 +57,7 @@ export default function AccountPage() {
     setError("");
     setSuccess("");
 
-    // Premier clic : on passe simplement en mode modification
+    /* Premier clic : on passe simplement en mode modification*/
     if (!isEditing) {
       setIsEditing(true);
       return;
@@ -78,7 +78,7 @@ export default function AccountPage() {
         }),
       });
 
-      // Le mot de passe n'est envoyé que s'il a été saisi
+      /* Le mot de passe n'est envoyé que s'il a été saisi*/
       if (form.password) {
         await apiFetch("/auth/password", {
           method: "PUT",

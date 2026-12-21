@@ -1,0 +1,159 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: none;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: #1f1f1f;
+}
+.modal::backdrop { background: rgba(0, 0, 0, 0.5); }
+
+.content { position: relative; padding: 3rem 3.75rem 3rem; }
+
+.close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  padding: 0.5rem;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+}
+.close:hover { color: #c04f08; }
+
+.title { font-family: "Manrope", sans-serif; font-size: 1.5rem; font-weight: 600; margin: 0 0 2rem; }
+
+.group { margin-bottom: 1.5rem; }
+.label { display: block; font-size: 0.875rem; margin-bottom: 0.5rem; }
+
+.input {
+  width: 100%;
+  height: 3.1rem;
+  box-sizing: border-box;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  padding: 0 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  background: #fff;
+}
+
+/* Date : icône de la maquette, le sélecteur natif reste cliquable par-dessus */
+.dateWrapper { position: relative; }
+.dateIcon {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.dateWrapper .input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0;
+  width: 3rem;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Liste déroulante des collaborateurs */
+.select { position: relative; }
+.selectSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  height: 3.1rem;
+  box-sizing: border-box;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  padding: 0 1rem;
+  font-size: 0.75rem;
+  color: #4b5563;
+  list-style: none;
+  cursor: pointer;
+}
+.selectSummary::-webkit-details-marker { display: none; }
+.selectSummary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid #1f1f1f;
+  border-bottom: 1.5px solid #1f1f1f;
+  transform: rotate(45deg);
+}
+.select[open] .selectSummary::after { transform: rotate(225deg); }
+
+.options {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  max-height: 12rem;
+  overflow-y: auto;
+  margin: 0.25rem 0 0;
+  padding: 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  background: #fff;
+}
+.option { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem; font-size: 0.875rem; cursor: pointer; }
+
+/* Statut : boutons radio masqués visuellement mais accessibles au clavier */
+.statusGroup { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; border: none; padding: 0; margin: 0 0 2rem; }
+.statusLegend { float: left; padding: 0; margin-right: 0.5rem; font-size: 0.875rem; }
+.statusItem { position: relative; }
+.radio { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+/* Le style du badge vient de StatusBadge ; on ajoute seulement l'état sélectionné */
+.choice { border: 2px solid transparent; cursor: pointer; }
+.radio:checked + .choice { border-color: currentColor; }
+.radio:focus-visible + .choice { outline: 2px solid #1f1f1f; outline-offset: 2px; }
+
+.error { color: #b91c1c; font-size: 0.875rem; }
+
+.submit {
+  border: none;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: #1f1f1f;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.submit:disabled { background: #e5e7eb; color: #6b7280; cursor: not-allowed; }
+
+.memberSearch {
+  width: 100%;
+  box-sizing: border-box;
+  height: 2.6rem;
+  margin-bottom: 0.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  font: inherit;
+  font-size: 0.875rem;
+}
+.hint { margin: 0.25rem 0.5rem 0.5rem; font-size: 0.75rem; color: #6b7280; }
+.optionEmail { color: #6b7280; font-size: 0.75rem; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .content { padding: 3rem 1.5rem 2rem; }
+}
