@@ -198,7 +198,14 @@ const options = {
     },
     security: [{ bearerAuth: [] }],
   },
-  apis: [path.join(routesDir, "*.js")],
+  /*Modif car les données ne s'affichent pas dans Swagger UI, remplace :
+  apis: [path.join(routesDir, "*.js")],*/
+  apis: [
+  path
+    .relative(process.cwd(), path.join(routesDir, "*.js"))
+    .replace(/\\/g, "/"),
+],
+failOnErrors: true, /*Fin de la modif*/
 };
 
 export const specs = swaggerJsdoc(options);
