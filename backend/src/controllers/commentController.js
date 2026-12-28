@@ -47,7 +47,7 @@ const sendCommentNotFound = (res) => {
   sendError(res, "Commentaire non trouvé dans cette tâche", "COMMENT_NOT_FOUND", 404);
 };
 
-/** GET /projects/:id/tasks/:taskId/comments — TODO (étudiant) : 200 { comments } (ordre chronologique) */
+/** GET /projects/:id/tasks/:taskId/comments : 200 { comments } (ordre chronologique) */
 export const getComments = async (req, res) => {
   const task = await findTaskInProject(req);
   if (!task) {
@@ -58,13 +58,13 @@ export const getComments = async (req, res) => {
   const comments = await prisma.comment.findMany({
     where: { taskId: task.id }, /*taskId : vérifie les conditions d'accès : utilisateur authentifié et membre du projet :id.*/
     include: commentInclude,
-    orderBy: { createdAt: "asc" },
+    orderBy: { createdAt: "asc" }, /*Tri du plus ancien au plus récent*/
  });
 
   sendSuccess(res, "Commentaires récupérés avec succès", { comments });
 };   
 
-/** GET /projects/:id/tasks/:taskId/comments/:commentId — TODO (étudiant) : 200 { comment } */
+/** GET /projects/:id/tasks/:taskId/comments/:commentId : 200 { comment } */
 /*L'accès à la liste des commentaires avant d'en détailler un garantit déjà les droits d'accès*/
 export const getComment = async (req, res) => {
   const task = await findTaskInProject(req);
@@ -82,7 +82,7 @@ export const getComment = async (req, res) => {
   sendSuccess(res, "Commentaire récupéré avec succès", { comment });
 };
 
-/** POST /projects/:id/tasks/:taskId/comments — TODO (étudiant) : 201 { comment } */
+/** POST /projects/:id/tasks/:taskId/comments : 201 { comment } */
 /*L'accès à la liste des commentaires avant d'en créer un nouveau garantit déjà les droits d'accès*/
 export const createComment = async (req, res) => {
   const task = await findTaskInProject(req);
@@ -110,7 +110,7 @@ export const createComment = async (req, res) => {
   sendSuccess(res, "Commentaire créé avec succès", { comment }, 201);
 };  
 
-/** PUT /projects/:id/tasks/:taskId/comments/:commentId — TODO (étudiant) : 200 { comment } */
+/** PUT /projects/:id/tasks/:taskId/comments/:commentId : 200 { comment } */
 export const updateComment = async (req, res) => {
   const task = await findTaskInProject(req);
   if (!task) {
@@ -144,7 +144,7 @@ const existingComment = await findCommentInTask(req);
 }; 
 
 
-/** DELETE /projects/:id/tasks/:taskId/comments/:commentId — TODO (étudiant) : 200 */
+/** DELETE /projects/:id/tasks/:taskId/comments/:commentId : 200 */
 export const deleteComment = async (req, res) => {
   const task = await findTaskInProject(req);
   if (!task) {

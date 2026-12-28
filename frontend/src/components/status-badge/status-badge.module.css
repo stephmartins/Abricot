@@ -1,0 +1,10 @@
+.badge {
+  display: inline-block;
+  border-radius: 50px;
+  padding: 0.2rem 1rem;
+  font-size: 0.875rem;
+}
+.todo { background: #ffe0e0; color: #b91c1c; }
+.inProgress { background: #fff0d7; color: #92400e; }
+.done { background: #f1fff7; color: #166534; }
+.cancelled { background: #e5e7eb; color: #374151; }

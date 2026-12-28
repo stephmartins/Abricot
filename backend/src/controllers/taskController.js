@@ -42,12 +42,11 @@ export const getTask = async (req, res) => {
 /**
  * POST /projects/:id/tasks
  *
- * TODO (étudiant) :
- * - valider le corps de la requête (voir validateCreateTaskData dans utils/validation.js) ;
- * - vérifier que les utilisateurs de assigneeIds sont membres du projet (propriétaire inclus),
- *   sinon répondre 400 INVALID_ASSIGNEES ;
- * - créer la tâche ET ses assignations de manière atomique ;
- * - répondre 201 avec { task } (créateur, projet, assignations et commentaires inclus).
+ * - Corps de la requête : voir validateCreateTaskData dans utils/validation.js ;
+ * - Les utilisateurs de assigneeIds sont membres du projet (propriétaire inclus),
+ *   sinon réponse 400 INVALID_ASSIGNEES ;
+ * - Tâche ET ses assignations créées de manière atomique ;
+ * - réponse 201 avec { task } (créateur, projet, assignations et commentaires inclus).
  */
 export const createTask = async (req, res) => {
   const {
@@ -156,11 +155,10 @@ export const createTask = async (req, res) => {
 /**
  * PUT /projects/:id/tasks/:taskId  (mise à jour partielle)
  *
- * TODO (étudiant) :
- * - valider le corps de la requête (voir validateUpdateTaskData) ;
- * - répondre 404 TASK_NOT_FOUND si la tâche n'appartient pas au projet :id ;
+ * - Corps de la requête : voir validateUpdateTaskData ;
+ * - réponse 404 TASK_NOT_FOUND si la tâche n'appartient pas au projet :id ;
  * - si assigneeIds est fourni, il remplace la liste des assignations existantes ;
- * - répondre 200 avec { task }.
+ * - réponse 200 avec { task }.
  */
 export const updateTask = async (req, res) => {
   const {
@@ -279,9 +277,8 @@ export const updateTask = async (req, res) => {
 /**
  * DELETE /projects/:id/tasks/:taskId
  *
- * TODO (étudiant) :
- * - répondre 404 TASK_NOT_FOUND si la tâche n'appartient pas au projet :id ;
- * - supprimer la tâche (assignations et commentaires sont supprimés en cascade).
+ * - réponse 404 TASK_NOT_FOUND si la tâche n'appartient pas au projet :id ;
+ * - Tâche supprimée : assignations et commentaires sont supprimés en cascade.
  */
 export const deleteTask = async (req, res) => {
   const result = await prisma.task.deleteMany({
