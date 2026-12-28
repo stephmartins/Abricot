@@ -1,12 +1,11 @@
 .header {
-  --orange: #c04f08; /* orange assombri pour respecter les règles de contraste pour l'accessibilité*/
+  --orange: #B84708; /* orange assombri pour respecter les règles de contraste pour l'accessibilité*/
   --black: #0f0f0f;
 
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto 1fr;  /* logo | menu | avatar */
   align-items: center;
-  gap: 1rem;
   column-gap: 2rem;
   height: 5.25rem;
   padding: 0 clamp(1.5rem, 6vw, 5.438rem);
@@ -59,8 +58,6 @@
 }
 
 .nav {
-  position: static;             /* le menu fait partie de la grille */
-  transform: none;
   justify-self: center;
 }
 
@@ -138,7 +135,7 @@
 }
 
 .avatar:hover {
-  background: #c04f08;
+  background: #B84708;
   color: #ffffff;
 }
 
@@ -155,6 +152,13 @@
   border: 0;
 }
 
+.iconDefault,
+.iconHover {
+  width: auto;
+  height: auto;
+  max-width: 24px;
+  max-height: 24px;
+}
 
 @media (max-width: 900px) {
   .list {

@@ -72,6 +72,7 @@ function KanbanCard({ task, column }) {
 
 export default function DashboardKanban() {
   const [userName, setUserName] = useState("");
+  const [userId, setUserId] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -79,22 +80,23 @@ export default function DashboardKanban() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    Promise.all([
-      apiFetch("/auth/profile"),
-      apiFetch("/dashboard/assigned-tasks"),
-    ])
-      .then(([profile, assigned]) => {
-        setUserName(profile.data?.user?.name ?? "");
-        setTasks(assigned.data?.tasks ?? []);
-      })
-      .catch((err) => setError(err.message))
-      .finally(() => setIsLoading(false));
-  }, []);
+  Promise.all([
+    apiFetch("/auth/profile"),
+    apiFetch("/dashboard/assigned-tasks"),
+  ])
+    .then(([profile, assigned]) => {
+      setUserName(profile.data?.user?.name ?? "");
+      setUserId(profile.data?.user?.id ?? null);
+      setTasks(assigned.data?.tasks ?? []);
+    })
+    .catch((err) => setError(err.message))
+    .finally(() => setIsLoading(false));
+}, []);
 
   return (
     <>
       <title>Tableau de bord Kanban - Abricot</title>
-      <Header />
+      <Header userName={userName}/>
 
       <main id="main-content" className={base.page}>
         <div className={base.container}>
@@ -167,6 +169,7 @@ export default function DashboardKanban() {
           <ProjectModal
             onClose={() => setIsModalOpen(false)}
             onSaved={(project) => router.push(`/projects/${project.id}`)}
+            ownerId={userId}
           />
         )}
 

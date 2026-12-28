@@ -66,6 +66,7 @@ function TaskCard({ task }) {
 
 export default function DashboardList() {
   const [userName, setUserName] = useState("");
+  const [userId, setUserId] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
@@ -78,6 +79,9 @@ export default function DashboardList() {
     ])
       .then(([profile, assigned]) => {
         setUserName(profile.data?.user?.name ?? "");
+        setTasks(assigned.data?.tasks ?? []);
+        setUserName(profile.data?.user?.name ?? "");
+        setUserId(profile.data?.user?.id ?? null);
         setTasks(assigned.data?.tasks ?? []);
       })
       .catch((err) => setError(err.message))
@@ -100,7 +104,7 @@ export default function DashboardList() {
   return (
     <>
       <title>Tableau de bord - Abricot</title>
-      <Header />
+      <Header userName={userName}/>
 
       <main id="main-content" className={styles.page}>
         <div className={styles.container}>
@@ -159,7 +163,7 @@ export default function DashboardList() {
             </div>
 
             {error && <p role="alert">{error}</p>}
-            <p role="status" className={styles.muted}>
+            <p role="status">
               {isLoading
                 ? "Chargement des tâches…"
                 : !error && visibleTasks.length === 0
@@ -180,6 +184,7 @@ export default function DashboardList() {
           <ProjectModal
             onClose={() => setIsModalOpen(false)}
             onSaved={(project) => router.push(`/projects/${project.id}`)}
+            ownerId={userId}
           />
         )}
 

@@ -30,6 +30,11 @@ function toForm(user) {
     
 }
 
+/* Vrai si au moins un champ obligatoire est vide */
+function isIncomplete(values) {
+  return FIELDS.some(({ id }) => !values[id].trim());
+}
+
 export default function AccountPage() {
   const [form, setForm] = useState(null);
   const [error, setError] = useState("");
@@ -37,13 +42,16 @@ export default function AccountPage() {
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [passwordActive, setPasswordActive] = useState(false);
+  const [savedName, setSavedName] = useState(""); /*Mise à jour du nom et prénom*/
 
   useEffect(() => {
     apiFetch("/auth/profile")
       .then(({ data }) => {
         if (!data?.user) throw new Error("Profil introuvable");
-        setForm(toForm(data.user));
-      })
+      const values = toForm(data.user);
+      setForm(values);
+      if (isIncomplete(values)) setIsEditing(true);
+    })
       .catch((err) => setError(err.message));
   }, []);
 
@@ -78,6 +86,8 @@ export default function AccountPage() {
         }),
       });
 
+      setSavedName(data.user.name); /*Enregistrement initial ou modification du nom et prénom*/
+
       /* Le mot de passe n'est envoyé que s'il a été saisi*/
       if (form.password) {
         await apiFetch("/auth/password", {
@@ -102,7 +112,9 @@ export default function AccountPage() {
   return (
     <>
       <title>Mon compte - Abricot</title>
-      <Header />
+      <div className={styles.accountHeader}>
+        <Header userName={savedName} /> /*Mise à jour des initiales en cas d'inscription ou de modification de nom et prénom*/
+      </div>
 
       <main id="main-content" className={styles.page} aria-labelledby="account-title">
         <div className={styles.card}>
@@ -129,6 +141,8 @@ export default function AccountPage() {
                     onChange={handleChange}
                     readOnly={!isEditing}
                     required
+                    pattern=".*\S.*" /*Refuser saisie uniquement d'espaces*/
+                    title="Ce champ est obligatoire"
                     {...inputProps}
                   />
                 </div>

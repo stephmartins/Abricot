@@ -21,6 +21,7 @@ export default function TaskModal({ projectId, contributors, task, onClose, onSa
   const uid = useId(); // identifiants uniques pour les labels
   const dialogRef = useRef(null);
   const titleRef = useRef(null);
+  const assigneesRef = useRef(null); // MODIF 1 : référence vers le menu « Assigné à »
 
   /* Valeurs de départ : celles de la tâche, ou vides en création*/
   const initialDate = task?.dueDate ? task.dueDate.slice(0, 10) : "";
@@ -57,6 +58,24 @@ export default function TaskModal({ projectId, contributors, task, onClose, onSa
     setAssigneeIds((current) =>
       current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
     );
+  }
+
+  /* Échap ferme seulement le menu « Assigné à », pas toute la modale*/
+  function handleAssigneesKeyDown(event) {
+    const details = assigneesRef.current;
+    if (event.key === "Escape" && details.open) {
+      event.preventDefault(); // empêche la modale de se fermer
+      event.stopPropagation();
+      details.open = false;
+      details.querySelector("summary").focus();
+    }
+  }
+
+  /* Le menu se referme quand le focus en sort (Tab ou clic ailleurs)*/
+  function handleAssigneesBlur(event) {
+    if (!assigneesRef.current.contains(event.relatedTarget)) {
+      assigneesRef.current.open = false;
+    }
   }
 
   /* En modification, « Enregistrer » n'est actif que si un champ a changé*/
@@ -104,7 +123,7 @@ export default function TaskModal({ projectId, contributors, task, onClose, onSa
         assignees:
           data.task.assignees ??
           selected.map((person) => ({ userId: person.id, user: { name: person.name } })),
-        comments: data.task.comments ?? [],
+        comments: data.task.comments ?? task?.comments ?? [], // MODIF 4 : on garde les commentaires existants
       });
       handleClose();
     } catch (err) {
@@ -169,15 +188,25 @@ export default function TaskModal({ projectId, contributors, task, onClose, onSa
                 value={dueDate}
                 onChange={(event) => setDueDate(event.target.value)}
               />
-              <img src="/images/calendar-icone-grey.svg" alt="" className={styles.dateIcon} />
+              <img src="/images/calendar-icon-grey.svg" alt="" className={styles.dateIcon} />
             </div>
           </div>
 
           <div className={styles.group}>
             <span className={styles.label} id={`${uid}-assignees`}>Assigné à :</span>
-            <details className={styles.select}>
-              <summary className={styles.selectSummary} aria-labelledby={`${uid}-assignees`}>
-                {assigneesLabel}
+            {/* ref + gestion clavier (Échap) et fermeture quand le focus sort */}
+            <details
+              ref={assigneesRef}
+              className={styles.select}
+              onKeyDown={handleAssigneesKeyDown}
+              onBlur={handleAssigneesBlur}
+            >
+              {/* Le nom accessible inclut « Assigné à : » + le texte du résumé */}
+              <summary
+                className={styles.selectSummary}
+                aria-labelledby={`${uid}-assignees ${uid}-assignees-value`}
+              >
+                <span id={`${uid}-assignees-value`}>{assigneesLabel}</span>
               </summary>
               <fieldset className={styles.options}>
                 <legend className={styles.srOnly}>Collaborateurs</legend>

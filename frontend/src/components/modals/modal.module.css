@@ -25,7 +25,7 @@
   color: #6b7280;
   cursor: pointer;
 }
-.close:hover { color: #c04f08; }
+.close:hover { color: #B84708; }
 
 .title { font-family: "Manrope", sans-serif; font-size: 1.5rem; font-weight: 600; margin: 0 0 2rem; }
 
@@ -110,7 +110,7 @@
 
 /* Statut : boutons radio masqués visuellement mais accessibles au clavier */
 .statusGroup { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; border: none; padding: 0; margin: 0 0 2rem; }
-.statusLegend { float: left; padding: 0; margin-right: 0.5rem; font-size: 0.875rem; }
+.statusLegend { padding: 0; margin-right: 0.5rem; font-size: 0.875rem; }
 .statusItem { position: relative; }
 .radio { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 /* Le style du badge vient de StatusBadge ; on ajoute seulement l'état sélectionné */
@@ -156,4 +156,10 @@
 
 @media (max-width: 40rem) {
   .content { padding: 3rem 1.5rem 2rem; }
+}
+
+@media (max-width: 64.5rem) {
+  .modal {
+  width: min(50rem, calc(100% - 2rem));
+}
 }

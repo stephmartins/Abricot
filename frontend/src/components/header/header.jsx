@@ -1,11 +1,9 @@
-"use client";
+"use client"
 
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./header.module.css";
-import { useEffect, useState } from "react"; /*Pour récupérer les initiales de l'utilisateur connecté via l'API*/
-import { apiFetch } from "@/lib/api"; /* Pour récupérer les initiales de l'utilisateur connecté via l'API */
 
 const navItems = [
   {
@@ -35,25 +33,12 @@ function getInitials(name) {
     .join("");
 }
 
-export default function Header() {
+export default function Header({userName= ""}) {
   const pathname = usePathname();
   /*Récupération des initiales de l'utilisateur connecté via l'API*/
-  const [userInitials, setUserInitials] = useState("?");
-    
-  useEffect(() => {
-  let cancelled = false;
-
-  apiFetch("/auth/profile")
-    .then(({ data }) => {
-      if (!cancelled) setUserInitials(getInitials(data?.user?.name));
-    })
-    .catch((error) => {
-      if (!cancelled) console.error("Impossible de charger le profil :", error);
-    });
-    return () => {
-    cancelled = true;
-    };
-    }, []);
+      
+   /* Le nom transmis par la page (inscription ou modification) est prioritaire sur celui chargé au départ */
+  const initials = getInitials(userName) || "?";
 
   return (
     <>
@@ -128,13 +113,12 @@ export default function Header() {
         {/* Avatar utilisateur */}
         <Link
           href="/account"
-          aria-label={`Mon compte (${userInitials})`}
+          aria-label={`Mon compte (${initials})`}
           className={styles.avatar}
         >
-          {userInitials}
+          {initials}
         </Link>
       </header>
     </>
   );
 }
-

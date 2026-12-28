@@ -25,7 +25,6 @@
 .headingText { flex: 1; min-width: 15rem; }
 .titleRow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; }
 .title { font-family: "Manrope", sans-serif; color: #1f1f1f; font-size: 1.5rem; font-weight: 600; margin: 0 0 0.75rem; }
-.edit { color: #c04f08; font-size: 0.875rem; text-decoration: underline; text-decoration-color:#c04f08 }
 .intro { color: #6b7280; font-size: 1.125rem; margin: 0; }
 
 .actions { display: flex; gap: 0.75rem; align-self: center; }
@@ -42,7 +41,7 @@
   text-decoration: none;
 }
 .button { background: #1f1f1f;cursor: pointer }
-.aiButton { background: #c04f08; cursor: pointer; }
+.aiButton { background: #B84708; cursor: pointer; }
 .aiButton:disabled { cursor: not-allowed; }
 
 /* Contributeurs */
@@ -273,7 +272,19 @@
   padding: 0;
   font: inherit;
   font-size: 0.875rem;
-  color: #c04f08;
+  color: #B84708;
+  text-decoration: underline;
+  text-decoration-color:#B84708 
+  cursor: pointer;
+}
+
+.delete {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: #b84708;
   text-decoration: underline;
   cursor: pointer;
 }

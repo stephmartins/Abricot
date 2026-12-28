@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 import Link from "next/link";
@@ -280,6 +280,7 @@ function CalendarView({ tasks, projectId, user, onCommentAdded, onEdit, onDelete
 export function ProjectContent() {
   /* Le segment [slug] contient l'identifiant du projet*/
   const { slug } = useParams();
+  const router = useRouter(); /*Permet de revenir à la liste des projets en cas de suppression*/
   const [project, setProject] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [error, setError] = useState("");
@@ -323,6 +324,12 @@ export function ProjectContent() {
       ]
     : [];
 
+ /* Seul le créateur du projet peut le supprimer */
+ const isOwner = Boolean(user && project && String(project.ownerId) === String(user.id));
+
+/* Seul l'administrateur peut modifier le projet */
+const isAdmin = project?.userRole === "ADMIN";
+
   const query = search.trim().toLowerCase();
   const visibleTasks = sortTasksByUrgency(
     tasks
@@ -355,6 +362,19 @@ export function ProjectContent() {
     }
   }
 
+async function deleteProject() {
+    const confirmed = window.confirm(
+      `Supprimer le projet « ${project.name} » ? Ses tâches et leurs commentaires seront aussi supprimés. Cette action est définitive.`
+    );
+    if (!confirmed) return;
+    try {
+      await apiFetch(`/projects/${slug}`, { method: "DELETE" });
+      router.push("/projects");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   return (
     <>
       <title>{`${project?.name ?? "Projet"} - Abricot`}</title>
@@ -376,7 +396,7 @@ export function ProjectContent() {
                   <div className={styles.titleRow}>
                     <h1 className={styles.title}>{project.name}</h1>
               
-              {project.userRole === "ADMIN" && (
+              {isAdmin && (
                 <button
                   type="button"
                   className={styles.edit}
@@ -387,7 +407,12 @@ export function ProjectContent() {
                   Modifier<span className={styles.srOnly}> le projet</span>
                 </button>
               )}
-              
+
+              {isOwner && (
+                <button type="button" className={styles.delete} onClick={deleteProject}>
+                  Supprimer<span className={styles.srOnly}> le projet</span>
+                </button>
+              )}
                   </div>
                   <p className={styles.intro}>{project.description}</p>
                 </div>
@@ -503,6 +528,8 @@ export function ProjectContent() {
                     projectId={slug}
                     user={user}
                     onCommentAdded={addComment}
+                    onEdit={setEditingTask}
+                    onDelete={deleteTask}
                     />
                 )}
               </section>

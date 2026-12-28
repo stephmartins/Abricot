@@ -11,7 +11,12 @@ import styles from "./modal.module.css";
   - onClose : appelée quand la modale se ferme
   - onSaved : appelée avec le projet créé ou mis à jour
 */
-export default function ProjectModal({ project, onClose, onSaved }) {
+export default function ProjectModal({ 
+  project,
+  onClose,
+  onSaved,
+  ownerId: initialOwnerId,
+}) {
   const isEdit = Boolean(project);
   const uid = useId();
   const dialogRef = useRef(null);
@@ -30,7 +35,9 @@ export default function ProjectModal({ project, onClose, onSaved }) {
   const [name, setName] = useState(project?.name ?? "");
   const [description, setDescription] = useState(project?.description ?? "");
   const [selected, setSelected] = useState(initialMembers); // [{ id, name, email }]
-  const [ownerId, setOwnerId] = useState(project?.ownerId ?? null);
+  const [ownerId, setOwnerId] = useState(
+    project?.ownerId ?? initialOwnerId ?? null
+    );
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [error, setError] = useState("");
@@ -42,14 +49,6 @@ export default function ProjectModal({ project, onClose, onSaved }) {
     if (!dialog.open) dialog.showModal();
     nameRef.current?.focus();
   }, []);
-
-  /* En création, on récupère l'utilisateur connecté pour le retirer des résultats*/
-  useEffect(() => {
-    if (isEdit) return;
-    apiFetch("/auth/profile")
-      .then(({ data }) => setOwnerId(data?.user?.id ?? null))
-      .catch(() => {});
-  }, [isEdit]);
 
   /* Recherche d'utilisateurs (nom ou email), après une courte pause de saisie*/
   useEffect(() => {

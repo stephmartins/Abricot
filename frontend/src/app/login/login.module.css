@@ -40,7 +40,6 @@
   font-size: 2.125rem;
   font-weight: 800;
   line-height: 1;
-  color: #d3590b;
   width: 9em;
   height: auto;
 }
@@ -51,6 +50,7 @@
   align-items: center;
   width: 100%;
   max-width: 13.25rem;
+  margin-block: auto;
 }
 
 .title {
@@ -58,7 +58,7 @@
   font-family: "Manrope", sans-serif;
   font-size: 2.5rem;
   font-weight: 700;
-  color: #d3590b;
+  color: #B84708; /*Ajustement pour respecter le contraste WCAG*/
 }
 
 /* Formulaire */
@@ -98,6 +98,13 @@
   color: #b91c1c;
 }
 
+.status {
+  text-align: center;
+  margin: 0;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
 .button {
   width: 11.75rem;
   min-height: 2.375rem;
@@ -121,7 +128,7 @@
 
 .link {
   font-size: 0.75rem;
-  color: #c04f08; /*Code couleur Figma modifié pour respecter un constrate suffisant pour l'accessibilité*/
+  color: #B84708; /*Code couleur Figma modifié pour respecter un constrate suffisant pour l'accessibilité*/
   text-decoration: underline;
   text-underline-offset: 2px;
   font-weight: 400;
@@ -162,7 +169,104 @@
     grid-template-columns: 1fr;
   }
 
-  .visual {
+  .mobileVisual {
+  margin-block: 0;
+  }
+
+  .content {
+    max-width: 30rem;
+    margin-block-start: 0rem;
+  }
+}
+
+@media (max-width: 48rem) and (orientation: portrait) {
+  .panel {
+    justify-content: flex-start;
+    gap: 1.5rem;
+  }
+
+  .mobileVisual {
+    display: block;
+    width: calc(100% + 2rem);
+    max-width: none;
+    height: clamp(6rem, 15vh, 10rem);
+    flex: 0 0 auto;
+    margin-block: auto;
+  }
+
+
+@media (max-width: 33rem) and (orientation: portrait) and (max-height: 45rem) {
+  .mobileVisual {
     display: none;
   }
+}
+
+}
+
+@media (min-width: 48.0625rem) and (max-width: 64.5rem) {
+  .page {
+    grid-template-columns: minmax(22rem, 55%) minmax(0, 1fr);
+  }
+
+  .content {
+  max-width: 28rem;
+}
+
+.field {
+  font-size: 1.2rem; /* libellés */
+  max-width: 25rem;
+}
+
+.input {
+  height: 3rem;
+  font-size: 1.5rem;
+}
+
+.button {
+  min-height: 2.75rem;
+  font-size: 1.2rem;
+}
+
+.form {
+  gap: 1.5rem;
+}
+
+.link,
+.signup {
+  font-size: 1rem;
+}
+
+}
+
+@media (min-width: 36rem) and (max-width: 48rem) {
+  .page {
+    grid-template-columns: minmax(22rem, 55%) minmax(0, 1fr);
+  }
+
+  .visual {
+    display: block;
+  }
+
+  .mobileVisual {
+    display: none;
+  }
+
+  .content {
+    max-width: 25rem;
+    margin-block: auto;
+  }
+
+  .field {
+  max-width: 23rem;
+}
+
+}
+
+@media (min-width: 64.5rem) and (max-width: 80rem) {
+  .content {
+  max-width: 24rem;
+}
+.field {
+  max-width: 22rem;
+}
 }

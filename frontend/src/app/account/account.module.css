@@ -4,11 +4,22 @@
   padding: 2.5rem 4.5%;
   background: #f9fafb;
   color: #0f0f0f;
+  display: grid;
+  align-items: center;
+}
+
+/*Couleur fond avatar*/
+.accountHeader :global(header a[href="/account"]) {
+  background-color: #B84708;
+  color:#FFFFFF ;
 }
 
 .card {
+  width: 100%;
   max-width: 57rem;
+  box-sizing: border-box;
   margin: 0 auto;
+  margin-block: 1rem 8rem;
   padding: 2.75rem;
   background: #fff;
   border: 1px solid #e5e7eb;
@@ -109,5 +120,25 @@
 @media (forced-colors: active) {
   .input {
     border: 1px solid CanvasText;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 64.5rem) {
+  .label,
+  .input {
+    font-size: 1.2rem;
+  }
+
+  .input {
+    height: 3rem;
+  }
+
+  .hint {
+    font-size: 0.875rem;
+  }
+
+  .button {
+    height: 3rem;
+    font-size: 1.2rem;
   }
 }

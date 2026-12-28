@@ -28,7 +28,7 @@ export default function RegisterPage() {
             body: JSON.stringify(Object.fromEntries(formData)),
         });
   /* Le cookie est posé par le serveur Next.js */
-    router.push("/dashboard/list");
+    router.push("/account");
     }
      catch (err) {
       setError(
@@ -48,7 +48,10 @@ export default function RegisterPage() {
     <main className={styles.page}>
       <div className={styles.panel}>
         <img className={styles.logo} src="/images/logo-abricot-orange.svg" alt="Abricot" />
-
+      <div
+          className={`${styles.visual} ${styles.visualRegister} ${styles.mobileVisual}`}
+          aria-hidden="true"
+        />
         <div className={styles.content}>
           <h1 className={styles.title}>Inscription</h1>
 

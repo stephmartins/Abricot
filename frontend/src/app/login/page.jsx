@@ -43,7 +43,10 @@ export default function LoginPage() {
     <main className={styles.page}>
       <div className={styles.panel}>
         <img className={styles.logo} src="/images/logo-abricot-orange.svg" alt="Abricot"/>
-
+        <div
+          className={`${styles.visual} ${styles.mobileVisual}`}
+          aria-hidden="true"
+        />
         <div className={styles.content}>
           <h1 className={styles.title}>Connexion</h1>
 
@@ -79,6 +82,11 @@ export default function LoginPage() {
                 {error}
               </p>
             )}
+
+            {/* Annoncé aux lecteurs d'écran ; la zone reste dans le DOM pour que l'annonce soit détectée */}
+              <p role="status" className={styles.status}>
+                {isLoading ? "Chargement des données utilisateur…" : ""}
+              </p>
 
             {/* aria-disabled (et non disabled) : le bouton garde le focus clavier */}
             <button
