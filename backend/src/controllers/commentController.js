@@ -30,7 +30,7 @@ const findTaskInProject = (req) =>
     select: { id: true },
   });
 
-  const findCommentInTask = (req) =>
+const findCommentInTask = (req) =>
   prisma.comment.findFirst({
     where: {
       id: req.params.commentId,
@@ -39,7 +39,7 @@ const findTaskInProject = (req) =>
     include: commentInclude,
   });
 /*Si la tâche n'appartient pas au projet :id : 404 TASK_NOT_FOUND)*/
-  const sendTaskNotFound = (res) => {
+const sendTaskNotFound = (res) => {
   sendError(res, "Tâche non trouvée dans ce projet", "TASK_NOT_FOUND", 404);
 };
 /*le commentaire :commentId doit appartenir à la tâche :taskId (sinon 404 COMMENT_NOT_FOUND) ;*/
@@ -59,10 +59,10 @@ export const getComments = async (req, res) => {
     where: { taskId: task.id }, /*taskId : vérifie les conditions d'accès : utilisateur authentifié et membre du projet :id.*/
     include: commentInclude,
     orderBy: { createdAt: "asc" }, /*Tri du plus ancien au plus récent*/
- });
+  });
 
   sendSuccess(res, "Commentaires récupérés avec succès", { comments });
-};   
+};
 
 /** GET /projects/:id/tasks/:taskId/comments/:commentId : 200 { comment } */
 /*L'accès à la liste des commentaires avant d'en détailler un garantit déjà les droits d'accès*/
@@ -78,7 +78,7 @@ export const getComment = async (req, res) => {
     sendCommentNotFound(res);
     return;
   }
-  
+
   sendSuccess(res, "Commentaire récupéré avec succès", { comment });
 };
 
@@ -93,12 +93,12 @@ export const createComment = async (req, res) => {
 
   const { content } = req.body ?? {};
   const errors = validateCommentData({ content });
- 
+
   if (errors.length > 0) {
     sendValidationError(res, "Données de commentaire invalides", errors);
     return;
-  } 
- const comment = await prisma.comment.create({
+  }
+  const comment = await prisma.comment.create({
     data: {
       content: content.trim(),
       task: { connect: { id: task.id } },
@@ -108,7 +108,7 @@ export const createComment = async (req, res) => {
   });
   
   sendSuccess(res, "Commentaire créé avec succès", { comment }, 201);
-};  
+};
 
 /** PUT /projects/:id/tasks/:taskId/comments/:commentId : 200 { comment } */
 export const updateComment = async (req, res) => {
@@ -117,7 +117,7 @@ export const updateComment = async (req, res) => {
     sendTaskNotFound(res);
     return;
   }
-const existingComment = await findCommentInTask(req);
+  const existingComment = await findCommentInTask(req);
   if (!existingComment) {
     sendCommentNotFound(res);
     return;
@@ -134,15 +134,14 @@ const existingComment = await findCommentInTask(req);
     sendValidationError(res, "Données de commentaire invalides", errors);
     return;
   }
- const comment = await prisma.comment.update({
+  const comment = await prisma.comment.update({
     where: { id: existingComment.id },
     data: { content: content.trim() },
     include: commentInclude,
   });
 
   sendSuccess(res, "Commentaire mis à jour avec succès", { comment });
-}; 
-
+};
 
 /** DELETE /projects/:id/tasks/:taskId/comments/:commentId : 200 */
 export const deleteComment = async (req, res) => {
@@ -157,7 +156,7 @@ export const deleteComment = async (req, res) => {
     sendCommentNotFound(res);
     return;
   }
-const isAuthor = comment.authorId === req.user.id;
+  const isAuthor = comment.authorId === req.user.id;
   const isProjectAdmin = req.projectAccess.role === "ADMIN"; /*Le propriétaire du projet est considéré comme un administrateur du projet (voir utils/permissions)*/
 /*l'auteur ou un administrateur du projet peut supprimer un commentaire*/
   if (!isAuthor && !isProjectAdmin) {
@@ -169,7 +168,7 @@ const isAuthor = comment.authorId === req.user.id;
     );
     return;
   }
-await prisma.comment.delete({
+  await prisma.comment.delete({
     where: { id: comment.id },
   });
 

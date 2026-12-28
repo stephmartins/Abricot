@@ -108,10 +108,20 @@ export default function ProjectsPage() {
       .finally(() => setIsLoading(false));
   }, []);
 
+  const [userName, setUserName] = useState("");
+  /*Récupération initiales utilisateur connecté*/
+  useEffect(() => {
+    apiFetch("/auth/profile")
+      .then(({ data }) => {
+        setUserName(data?.user?.name ?? "");
+      })
+      .catch((err) => setError(err.message));
+  }, []);
+
   return (
     <>
       <title>Mes projets - Abricot</title>
-      <Header />
+      <Header userName={userName}/>
 
       <main id="main-content" className={styles.page}>
         <div className={styles.container}>

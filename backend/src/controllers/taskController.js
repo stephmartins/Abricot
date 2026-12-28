@@ -16,9 +16,9 @@ import { validateCreateTaskData, validateUpdateTaskData, validateCommentData } f
 /** GET /projects/:id/tasks */
 export const getTasks = async (req, res) => {
   const tasks = await prisma.task.findMany({
-      where: { projectId: req.params.id },
-      include: taskInclude, /*Récupération de : creator, project, assignees, comments*/
-    });
+    where: { projectId: req.params.id },
+    include: taskInclude, /*Récupération de : creator, project, assignees, comments*/
+  });
 
   sendSuccess(res, "Tâches récupérées avec succès", { tasks: sortTasksByUrgency(tasks) }); /*Tri par ordre de priorité puis pas échéance*/
 };
@@ -27,7 +27,7 @@ export const getTasks = async (req, res) => {
 export const getTask = async (req, res) => {
   const task = await prisma.task.findFirst({
     where: { id: req.params.taskId, projectId: req.params.id }, /*Filtre sur Id de la tâche et Id du projet*/
-    include: taskInclude 
+    include: taskInclude,
   });
 
   if (!task) {
@@ -66,9 +66,9 @@ export const createTask = async (req, res) => {
     status,
     priority,
     dueDate,
-    assigneeIds: requestedAssigneeIds, 
+    assigneeIds: requestedAssigneeIds,
   });
-/*Gestion des erreurs de validation*/
+  /*Gestion des erreurs de validation*/
   if (commentContent !== undefined) {
     errors.push(
       ...validateCommentData({ content: commentContent }).map((error) => ({
@@ -144,7 +144,7 @@ export const createTask = async (req, res) => {
             author: { connect: { id: req.user.id } },
           },
         },
-      }),  
+      }),
     },
     include: taskInclude,
   });
@@ -181,13 +181,13 @@ export const updateTask = async (req, res) => {
   });
 
   if (commentContent !== undefined) {
-  errors.push(
-    ...validateCommentData({ content: commentContent }).map((error) => ({
-      ...error,
-      field: "commentContent",
-    }))
-  );
-}
+    errors.push(
+      ...validateCommentData({ content: commentContent }).map((error) => ({
+        ...error,
+        field: "commentContent",
+      }))
+    );
+  }
 
   if (errors.length > 0) {
     sendValidationError(res, "Données de mise à jour de tâche invalides", errors);
@@ -201,7 +201,7 @@ export const updateTask = async (req, res) => {
     },
     select: { id: true },
   });
-/*réponse 404 TASK_NOT_FOUND si la tâche n'appartient pas au projet :id*/
+  /*réponse 404 TASK_NOT_FOUND si la tâche n'appartient pas au projet :id*/
   if (!existingTask) {
     sendError(res, "Tâche non trouvée dans ce projet", "TASK_NOT_FOUND", 404);
     return;
@@ -255,14 +255,14 @@ export const updateTask = async (req, res) => {
     };
   }
 
-    if (commentContent !== undefined) {
-    data.comments = {
-      create: {
-        content: commentContent.trim(),
-        author: { connect: { id: req.user.id } },
-      },
-    };
-  }
+      if (commentContent !== undefined) {
+        data.comments = {
+          create: {
+            content: commentContent.trim(),
+            author: { connect: { id: req.user.id } },
+          },
+        };
+      }
 
 /*Mise à jour de la tâche et de ses assignations en une seule opération atomique*/
   const task = await prisma.task.update({
@@ -270,7 +270,7 @@ export const updateTask = async (req, res) => {
     data,
     include: taskInclude,
   });
-/*Réponse 200 avec la tâche mise à jour (créateur, projet, assignations et commentaires inclus)*/
+  /*Réponse 200 avec la tâche mise à jour (créateur, projet, assignations et commentaires inclus)*/
   sendSuccess(res, "Tâche mise à jour avec succès", { task });
 };
 

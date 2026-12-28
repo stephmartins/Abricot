@@ -2,7 +2,6 @@
 const API_URL = "/api"
 
 export async function apiFetch(path, options = {}) {
- 
   let res;
   /*Le cookie httpOnly est ajouté dans les headers de la requête pour authentifier l'utilisateur auprès de l'API.*/
   try {
@@ -23,7 +22,7 @@ export async function apiFetch(path, options = {}) {
   if (!res.ok) {
     /* Session expirée ou absente : retour à la page de connexion.
     Le cookie a déjà été supprimé par le relais (api/[...path]/route.js). */
-   if (
+    if (
       res.status === 401 &&
       typeof window !== "undefined" &&
       !PUBLIC_PATHS.includes(window.location.pathname)

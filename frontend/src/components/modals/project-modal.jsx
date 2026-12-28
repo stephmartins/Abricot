@@ -37,7 +37,7 @@ export default function ProjectModal({
   const [selected, setSelected] = useState(initialMembers); // [{ id, name, email }]
   const [ownerId, setOwnerId] = useState(
     project?.ownerId ?? initialOwnerId ?? null
-    );
+  );
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [error, setError] = useState("");

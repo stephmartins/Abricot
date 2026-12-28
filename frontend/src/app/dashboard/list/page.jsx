@@ -30,19 +30,19 @@ function TaskCard({ task }) {
         <p className={styles.taskDescription}>{task.description}</p>
         <ul className={styles.meta}>
           <li>
-            <img aria-hidden="true" src="/images/project-name-icon-grey.svg" alt=""/>
+            <img src="/images/project-name-icon-grey.svg" alt=""/>
             <span className={styles.srOnly}>Projet : </span>
             {task.project?.name}
           </li>
           {task.dueDate && (
             <li>
-              <img aria-hidden="true" src="/images/calendar-icon-grey.svg" alt=""/>
+              <img src="/images/calendar-icon-grey.svg" alt=""/>
               <span className={styles.srOnly}>Échéance : </span>
               {formatDate(task.dueDate)}
             </li>
           )}
           <li>
-            <img aria-hidden="true" src="/images/comment-icon-grey.svg" alt=""/>
+            <img src="/images/comment-icon-grey.svg" alt=""/>
             <span className={styles.srOnly}>Commentaires : </span>
             {commentCount}
           </li>
@@ -71,7 +71,7 @@ export default function DashboardList() {
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
-    
+
   useEffect(() => {
     Promise.all([
       apiFetch("/auth/profile"),
@@ -100,7 +100,7 @@ export default function DashboardList() {
   /*Variables utilisées pour gérer la modale Créer un projet*/
   const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
+
   return (
     <>
       <title>Tableau de bord - Abricot</title>
@@ -115,7 +115,7 @@ export default function DashboardList() {
                 Bonjour {userName}, voici un aperçu de vos projets et tâches
               </p>
             </div>
-            
+
             <button
               type="button"
               className={styles.button}
@@ -124,7 +124,7 @@ export default function DashboardList() {
             >
               + Créer un projet
             </button>
-          
+
           </div>
 
           <nav aria-label="Affichage des tâches" className={styles.views}>
@@ -144,7 +144,7 @@ export default function DashboardList() {
                 </h2>
                 <p className={styles.panelSubtitle}>Par ordre de priorité</p>
               </div>
-              
+
               {/*Champ recherche des tâches*/}
               <div className={styles.taskSearch}>
                 <label htmlFor="search" className={styles.srOnly}>
@@ -158,7 +158,7 @@ export default function DashboardList() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                 />
-                <img aria-hidden="true" className={styles.loupe} src="/images/loupe-grey.svg" alt=""/>
+                <img className={styles.loupe} src="/images/loupe-grey.svg" alt=""/>
               </div>
             </div>
 

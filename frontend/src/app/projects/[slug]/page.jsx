@@ -325,10 +325,10 @@ export function ProjectContent() {
     : [];
 
  /* Seul le créateur du projet peut le supprimer */
- const isOwner = Boolean(user && project && String(project.ownerId) === String(user.id));
+  const isOwner = Boolean(user && project && String(project.ownerId) === String(user.id));
 
 /* Seul l'administrateur peut modifier le projet */
-const isAdmin = project?.userRole === "ADMIN";
+  const isAdmin = project?.userRole === "ADMIN";
 
   const query = search.trim().toLowerCase();
   const visibleTasks = sortTasksByUrgency(

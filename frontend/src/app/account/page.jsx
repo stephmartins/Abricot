@@ -20,14 +20,13 @@ const FIELDS = [
 /* Transforme le profil de l'API en valeurs de formulaire*/
 function toForm(user) {
   const [firstName = "", ...rest] = (user.name ?? "").trim().split(/\s+/);
-  return { 
+  return {
     firstName,
     lastName: rest.join(" "),
     email: user.email ?? "",
     password: "",
     currentPassword: "",
   };
-    
 }
 
 /* Vrai si au moins un champ obligatoire est vide */
@@ -48,10 +47,11 @@ export default function AccountPage() {
     apiFetch("/auth/profile")
       .then(({ data }) => {
         if (!data?.user) throw new Error("Profil introuvable");
-      const values = toForm(data.user);
-      setForm(values);
-      if (isIncomplete(values)) setIsEditing(true);
-    })
+      
+        const values = toForm(data.user);
+        setForm(values);
+        if (isIncomplete(values)) setIsEditing(true);
+      })
       .catch((err) => setError(err.message));
   }, []);
 
@@ -168,7 +168,7 @@ export default function AccountPage() {
                 {showPassword && <p id="password-hint" className={styles.hint}>{PASSWORD_HINT}</p>}
               </div>
 
-        {/*En cas de modification du mot de passe : mot de passe actuel à confirmer*/}
+              {/*En cas de modification du mot de passe : mot de passe actuel à confirmer*/}
               {form.password && (
                 <div className={styles.field}>
                   <label htmlFor="currentPassword" className={styles.label}>

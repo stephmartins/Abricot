@@ -10,7 +10,6 @@ import {
 // mergeParams : donne accès aux paramètres :id et :taskId des routeurs parents
 const router = Router({ mergeParams: true });
 
-// TODO (étudiant) : documenter ces routes (annotations @openapi, voir les autres fichiers de routes)
 /**
  * @openapi
  * /projects/{id}/tasks/{taskId}/comments:

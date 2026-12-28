@@ -61,7 +61,6 @@ export default function Header({userName= ""}) {
                 className={styles.logoHover}
                 src="/images/logo-abricot-black.svg"
                 alt=""
-                aria-hidden="true"
                 width={133}
                 height={18}
                 loading="eager"
@@ -90,15 +89,13 @@ export default function Header({userName= ""}) {
                         alt=""
                         width={24}
                         height={24}
-                        aria-hidden="true"
-                        />
+                    />
                     <Image
                         className={styles.iconHover}
                         src={iconActive}
                         alt=""
                         width={24}
                         height={24}
-                        aria-hidden="true"
                         loading="eager"
                     />
 
