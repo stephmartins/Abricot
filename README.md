@@ -10,6 +10,9 @@ une pull request d'un collègue est en attente de revue, et certaines fonctionna
 
 ## 🚀 Installation et démarrage
 
+### Cloner le dépôt
+Le dépôt est disponible sur https://github.com/stephmartins/Abricot.
+
 ```bash
 # 1. Variables d'environnement : copiez le fichier d'exemple puis changez JWT_SECRET
 cp .env.example .env
@@ -60,18 +63,29 @@ Par défaut : `http://localhost:3000` (Next.js) et `http://localhost:5173` (Vite
 ## 🗂️ Structure du projet
 
 ```
-prisma/              Schéma de données et migrations
-scripts/seed.js      Jeu de données de test
-src/
-  app.js             Configuration Express (sécurité, CORS, routes, erreurs)
-  index.js           Démarrage du serveur
-  config/swagger.js  Configuration OpenAPI (schémas communs)
-  routes/            Déclaration des routes + documentation @openapi
-  controllers/       Logique des endpoints
-  middleware/        Authentification JWT, contrôle d'accès aux projets
-  utils/             Validation, permissions, réponses, tri...
-```
+backend
+  prisma/              Schéma de données et migrations
+  scripts/seed.js      Jeu de données de test
+  src/
+    app.js             Configuration Express (sécurité, CORS, routes, erreurs)
+    index.js           Démarrage du serveur
+    config/swagger.js  Configuration OpenAPI (schémas communs)
+    routes/            Déclaration des routes + documentation @openapi
+    controllers/       Logique des endpoints
+    middleware/        Authentification JWT, contrôle d'accès aux projets
+    utils/             Validation, permissions, réponses, tri...
+    lib/prisma.js
+  package.json         Dépendances et commandes
 
+frontend
+  public/images        Logo, images et photos
+  src/
+    app/               Pages, layout et styles de l'application
+    components/        Composants réutilisables de l'interface
+    lib/               Requêtes HTTP et communication avec l'API
+  package.json         Dépendances et commandes 
+ 
+```
 ---
 
 ## 🔐 Droits d'accès
@@ -113,14 +127,13 @@ Toutes les routes, sauf `/auth/register`, `/auth/login` et `/health`, nécessite
 | ✅ | GET | `/dashboard/assigned-tasks` | Tâches assignées (les plus urgentes d'abord) |
 | ✅ | GET | `/dashboard/projects-with-tasks` | Projets où l'on a des tâches assignées |
 | ✅ | GET | `/dashboard/stats` | Statistiques personnelles |
-| 🔍 | GET | `/projects/:id/tasks` | Tâches d'un projet — **PR `feature/tasks-read`** |
-| 🔍 | GET | `/projects/:id/tasks/:taskId` | Détail d'une tâche — **PR `feature/tasks-read`** |
-| 🛠️ | POST | `/projects/:id/tasks` | Créer une tâche — **à implémenter** |
-| 🛠️ | PUT / DELETE | `/projects/:id/tasks/:taskId` | Modifier / supprimer une tâche — **à implémenter** |
-| 🛠️ | GET / POST | `/projects/:id/tasks/:taskId/comments` | Lister / ajouter des commentaires — **à implémenter** |
-| 🛠️ | GET / PUT / DELETE | `/projects/:id/tasks/:taskId/comments/:commentId` | Détail / modification / suppression d'un commentaire — **à implémenter** |
+| ✅ | GET | `/projects/:id/tasks` | Tâches d'un projet  |
+| ✅ | GET | `/projects/:id/tasks/:taskId` | Détail d'une tâche |
+| ✅ | POST | `/projects/:id/tasks` | Créer une tâche  |
+| ✅ | PUT / DELETE | `/projects/:id/tasks/:taskId` | Modifier / supprimer une tâche 
+| ✅ | GET / POST | `/projects/:id/tasks/:taskId/comments` | Lister / ajouter des commentaires |
+| ✅ | GET / PUT / DELETE | `/projects/:id/tasks/:taskId/comments/:commentId` | Détail / modification / suppression d'un commentaire
 
-Les routes 🛠️ existent déjà mais répondent `501 NOT_IMPLEMENTED`.
 
 ### Format des réponses
 
@@ -147,39 +160,17 @@ Les routes 🛠️ existent déjà mais répondent `501 NOT_IMPLEMENTED`.
 
 ---
 
-## 🧭 Travail en cours sur ce dépôt
+### Travail en cours : génération de tâches par IA.
 
-### 1. Pull request à reviewer : `feature/tasks-read`
+Intégrez une fonctionnalité permettant de générer automatiquement une liste de tâches à partir d’un prompt utilisateur.
 
-Sami, développeur de l'équipe, a commencé la gestion des tâches sur la branche `feature/tasks-read`.
-Ouvrez une pull request `feature/tasks-read` → `main` sur votre dépôt GitHub en reprenant sa description ci-dessous,
-puis **reviewez-la avant toute fusion**.
+Cette fonctionnalité doit rester proprement intégrée :
 
-> **feat(tasks) : lecture des tâches d'un projet**
->
-> Ajoute les deux routes de lecture des tâches dont le front-end a besoin pour la page projet :
-> - `GET /projects/:id/tasks` : liste des tâches du projet, les plus urgentes en premier ;
-> - `GET /projects/:id/tasks/:taskId` : détail d'une tâche.
->
-> Chaque tâche est renvoyée avec son créateur, ses assignations et ses commentaires.
-> Les deux routes sont protégées par l'authentification et le contrôle d'accès au projet.
->
-> Testé avec Postman sur le jeu de données du seed.
-
-Votre revue doit laisser une trace exploitable (commentaires de PR ou note de revue) et distinguer
-ce qui est bloquant, ce qui est à améliorer et les simples questions.
-
-### 2. Fonctionnalités à développer
-
-Les endpoints 🛠️ du tableau ci-dessus : création, modification et suppression des tâches (avec leurs
-assignations), et gestion complète des commentaires. Les règles à respecter sont décrites dans la section
-« Droits d'accès » et dans les commentaires `TODO` des contrôleurs.
-
-### 3. Documentation
-
-Chaque route ajoutée ou modifiée doit être documentée dans Swagger (annotations `@openapi` dans `src/routes/`).
-
----
+appel API sécurisé côté serveur (nouvelle route de l’API Express, jamais depuis le navigateur ; la clé reste dans un.envnon versionné)
+clé API non exposée côté client ;
+états de chargement et d’erreur ;
+possibilité de relire, modifier ou refuser les tâches générées avant ajout au projet ;
+;association claire des tâches au projet en cours : les tâches validées sont enregistrées viaPOST /projects/:id/tasks, l’endpoint développé à l’étape 4.
 
 ## 🤝 Contribution
 

@@ -68,7 +68,6 @@ router.get("/", getTasks);
  */
 router.get("/:taskId", getTask);
 
-// TODO (étudiant) : documenter ces routes (annotations @openapi, voir les autres fichiers de routes)
 /**
  * @openapi
  * /projects/{id}/tasks:
